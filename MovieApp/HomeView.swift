@@ -11,30 +11,51 @@ struct HomeView: View {
     var heroTitle = Constants.testTitleURL
     
     var body: some View {
-        VStack {
-            AsyncImage(url: URL(string: heroTitle)){ image in
-                image
-                    .resizable()
-                    .scaledToFit()
-            } placeholder: {
-                ProgressView(heroTitle)
-            }
-            
-            HStack {
-                Button{
+        GeometryReader { geo in
+            ScrollView {
+                LazyVStack {
+                    AsyncImage(url: URL(string: heroTitle)){ image in
+                        image
+                            .resizable()
+                            .scaledToFit()
+                            .overlay{
+                                LinearGradient(
+                                    stops: [
+                                        Gradient.Stop(color: .clear, location: 0.8),
+                                        Gradient.Stop(color: .gradient,location: 1)
+                                    ],
+                                    startPoint: .top,
+                                    endPoint: .bottom)
+                            }
+                    } placeholder: {
+                        ProgressView(heroTitle)
+                    }
+                    .frame(width: geo.size.width, height: geo.size.height * 0.85)
                     
-                }label: {
-                    Text(Constants.playString).ghostButton()
+                    HStack {
+                        Button{
+                            
+                        }label: {
+                            Text(Constants.playString).ghostButton()
+                            
+                        }
                         
-                }
-                
-                Button{
-                    
-                }label: {
-                    Text(Constants.dowenloadString).ghostButton()
+                        Button{
+                            
+                        }label: {
+                            Text(Constants.dowenloadString).ghostButton()
+                        }
+                        
+                    }
+                    HorizontalListView(header: Constants.trendingMovieString)
+                    HorizontalListView(header: Constants.trendingTVString)
+                    HorizontalListView(header: Constants.topRatedMovieString)
+                    HorizontalListView(header: Constants.topRatedTVString)
                 }
             }
         }
+        
+        
     }
 }
 

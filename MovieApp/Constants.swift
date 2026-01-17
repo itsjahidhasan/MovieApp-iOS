@@ -14,6 +14,10 @@ struct Constants {
     static let searchString = "Search"
     static let dowenloadString = "Download"
     static let playString = "Play"
+    static let trendingMovieString = "Trending Movies"
+    static let topRatedMovieString = "Top Rated Movies"
+    static let trendingTVString = "Trending TV"
+    static let topRatedTVString = "Top Rated TV"
     
     // icon string
     static let homeIconString = "house"
@@ -23,6 +27,8 @@ struct Constants {
     
     // home test image
     static let testTitleURL = "https://image.tmdb.org/t/p/w500/nnl6OWkyPpuMm595hmAxNW3rZFn.jpg"
+    static let testTitleURL2 = "https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg"
+    static let testTitleURL3 = "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
     
     
 }
