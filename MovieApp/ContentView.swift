@@ -23,6 +23,12 @@ struct ContentView: View {
                 Text(Constants.dowenloadString)
             }
         }
+        .onAppear(){
+            if let config=APIConfig.shared {
+                print("API Key: \(config.tmdbAPIKey)")
+                print("Base URL: \(config.tmdbBaseURL)")
+            }
+        }
     }
 }
 
